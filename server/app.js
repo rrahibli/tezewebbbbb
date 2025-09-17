@@ -28,6 +28,15 @@ app.use(rateLimit({ windowMs: 15*60*1000, max: 300 }));
 
 app.get('/health', (req,res)=> res.json({ ok:true }));
 
+// Root: redirect to frontend if set (and not localhost), else show API status
+app.get('/', (req, res) => {
+  const front = process.env.FRONTEND_URL || '';
+  if (front && !front.includes('localhost')) {
+    return res.redirect(302, front);
+  }
+  return res.json({ ok: true, name: 'Giftora API', endpoints: ['/health','/buy','/contact','/paypal/success','/paypal/cancel'] });
+});
+
 const buySchema = Joi.object({
   name: Joi.string().min(2).max(100).required(),
   email: Joi.string().email().required(),
