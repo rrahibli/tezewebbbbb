@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GOLD LOTO — Tickets & Draws</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#090707;
+      --gold1:#b8860b;
+      --gold2:#ffd166;
+      --muted:#cfcfcf;
+      --card:#0f0e0e;
+      --accent:linear-gradient(135deg,var(--gold1),#ffd700);
+      font-family: 'Montserrat',system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at top left,#0b0b0b 0%, #060606 40%),var(--bg);color:#eee;line-height:1.45}
+    a{color:var(--gold2);text-decoration:none}
+    header{padding:28px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1b1200;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    .brand h1{margin:0;font-size:20px;letter-spacing:1px}
+    nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    nav a{font-weight:500;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;padding:36px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,215,0,0.04),transparent);border:1px solid rgba(217,177,23,0.08);padding:36px;border-radius:18px}
+    .hero h2{font-size:36px;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--gold1);color:#2b1a00;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;border:0;box-shadow:0 8px 30px rgba(184,134,11,0.12)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,215,0,0.12);color:var(--muted)}
+    .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .ticket{background:var(--card);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .ticket .title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .ticket h3{margin:0}
+    .price{font-size:20px;font-weight:800;color:var(--gold2)}
+    .ticket p{color:var(--muted);font-size:14px}
+    .ticket .buy{margin-top:12px}
+    .section{padding:36px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.01));border-top:1px solid rgba(255,255,255,0.02)}
+    .columns{display:grid;grid-template-columns:1fr 380px;gap:22px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    footer{padding:28px 36px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    /* modal */
+    .modal-back{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60}
+    .modal{background:#0b0b0b;padding:22px;border-radius:14px;width:460px;max-width:94%;border:1px solid rgba(255,215,0,0.06)}
+    .form-row{display:flex;gap:10px;margin-bottom:10px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eee}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    /* lottery code grid */
+    .codes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+    .code-card{padding:10px 14px;background:linear-gradient(135deg,var(--gold1),var(--gold2));border-radius:10px;text-align:center;font-weight:700;color:#1b1200;font-size:16px;letter-spacing:1px;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+    /* responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+      .columns{grid-template-columns:1fr}
+      .tickets{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      header{padding:18px}
+      .hero{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">GL</div>
+      <div>
+        <h1>GOLD LOTO</h1>
+        <div style="font-size:12px;color:var(--muted)">Rəsmi çəkilişlər • Şəffaf • Güvənilir</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#tickets">Biletlər</a>
+      <a href="#gallery">Uduşlar</a>
+      <a href="#contact">Əlaqə</a>
+      <button class="btn" onclick="openBuy(null)">Bilet al</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h2> GOLD LOTO ilə böyük uduşlar 🎟️</h2>
+        <p>Biletlər onlayn satılır, çəkilişlər tam şəffaf, təhlükəsiz və canlı keçirilir.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.getElementById('tickets').scrollIntoView({behavior:'smooth'})">Biletlər</button>
+        </div>
+        <div class="tickets" id="tickets">
+          <div class="ticket">
+            <div class="title"><h3>Bürünc bilet</h3><div class="price">₼2</div></div>
+            <p>Standard hədiyyələr (makiyaj setləri, aksesuarlar, endirim kuponları).</p>
+            <div class="buy"><button class="btn" onclick="openBuy('Bürünc - ₼2')">Bürünc al</button></div>
+          </div>
+          <div class="ticket">
+            <div class="title"><h3>Gümüş bilet</h3><div class="price">₼4</div></div>
+            <p>Telefonlar,pul mükafatları və Dyson feni (Ən çox satılan).</p>
+            <div class="buy"><button class="btn" onclick="openBuy('Gümüş - ₼4')">Gümüş al</button></div>
+          </div>
+          <div class="ticket">
+            <div class="title"><h3>Qızıl bilet</h3><div class="price">₼6</div></div>
+            <p>Premium hədiyyələr və Nissan Tiida markalı avtomobil</p>
+            <div class="buy"><button class="btn" onclick="openBuy('Qızıl - ₼6')">Qızıl al</button></div>
+          </div>
+        </div>
+      </div>
+      <aside style="padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,215,0,0.02), transparent);border:1px solid rgba(255,215,0,0.04)">
+        <h3>Növbəti oyun</h3>
+        <p style="color:var(--muted)">Oyun vaxtı: <strong id="drawDate">Sentyabr 30, 2025</strong></p>
+        <div id="countdown" style="margin-top:8px;font-weight:700;color:var(--gold2)"></div>
+        <div style="margin-top:14px">
+          <div style="font-size:13px;color:var(--muted)">Son qalibimiz</div>
+          <div style="font-weight:700;margin-top:6px">R.Asadov — ₼5,000</div>
+        </div>
+        <div style="margin-top:18px">
+          <button class="btn" onclick="openContact()">Bizimlə əlaqə</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="how" class="section">
+      <div class="columns">
+        <div>
+          <h3>Necə etməli,</h3>
+          <ol style="color:var(--muted)">
+            <li>Bilet növü seçin (Bürünc / Gümüş / Qızıl).</li>
+            <li>Biletlər qeydə alınır; qaliblər qeyd olunan tarixdə açıqlanacaqdır.</li>
+            <li>Qaliblərimiz saytımızda və zəng vasitəsilə məlumatlandırılacaq.</li>
+          </ol>
+        </div>
+        <aside>
+          <!-- Cleaned up: removed empty tags -->
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h3>Uduşlar</h3>
+      <div class="gallery" style="margin-top:12px">
+        <!-- <img src="your-image1.jpg" alt="lottery tickets">
+        <img src="your-image2.jpg" alt="gold coins">
+        <img src="your-image3.jpg" alt="celebration"> -->
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="columns">
+        <div>
+          <h3>Əlaqə</h3>
+          <p style="color:var(--muted)">Çəkilişlər haqqında və ya əlavə suallar üçün — bizə mesaj göndərin.</p>
+          <form id="contactForm" onsubmit="event.preventDefault(); sendContact();">
+            <label for="name">Ad</label>
+            <input id="name" placeholder="Tam adınız" required>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+            <label for="message">Mesaj</label>
+            <textarea id="message" rows="5" placeholder="Necə kömək edə bilərik?" required></textarea>
+            <div style="margin-top:10px"><button class="btn" type="submit">Mesaj göndər</button></div>
+          </form>
+        </div>
+        <aside style="padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,215,0,0.02), transparent);border:1px solid rgba(255,215,0,0.04)">
+          <h4>Dəstək</h4>
+          <div style="color:var(--muted)">Email: <a href="mailto:goldloto@gmail.com">goldloto@gmail.com</a></div>
+          <div style="margin-top:10px;color:var(--muted)">Telefon: +994 77 122 41 57</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> GOLD LOTO</div>
+    <div style="color:var(--muted)">Bu sayt StartUP IT şirkəti tərəfindən yaradılmışdır</div>
+  </footer>
+
+  <!-- Modal: Buy -->
+  <div class="modal-back" id="modalBack">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Bilet al</h3>
+      <form id="buyForm" onsubmit="event.preventDefault(); submitBuy();">
+        <div class="form-row"><div style="flex:1"><label>Ad</label><input id="buyerName" required></div></div>
+        <div class="form-row"><div style="flex:1"><label>Email</label><input id="buyerEmail" type="email" required></div></div>
+        <div class="form-row"><div style="flex:1"><label>Bilet</label><input id="buyerTicket" readonly></div></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+          <button type="button" class="btn secondary" onclick="closeModal()">Ləğv edin</button>
+          <button class="btn" type="submit">Alın</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // countdown
+    const drawDate = new Date(document.getElementById('drawDate').textContent + 'T20:00:00');
+    function updateCountdown(){
+      const now = new Date();
+      let diff = drawDate - now;
+      if(diff <= 0){ document.getElementById('countdown').textContent = 'Draw completed'; return; }
+      const d = Math.floor(diff / (1000*60*60*24));
+      diff -= d*24*60*60*1000;
+      const h = String(Math.floor(diff / (1000*60*60))).padStart(2,'0');
+      diff -= h*60*60*1000;
+      const m = String(Math.floor(diff / (1000*60))).padStart(2,'0');
+      diff -= m*60*1000;
+      const s = String(Math.floor(diff/1000)).padStart(2,'0');
+      document.getElementById('countdown').textContent = d + ' days ' + h + ':' + m + ':' + s;
+    }
+    setInterval(updateCountdown,1000); updateCountdown();
+
+    // modal
+    function openBuy(ticket){
+      document.getElementById('modalBack').style.display='flex';
+      document.getElementById('buyerTicket').value = ticket || 'Select a ticket';
+      document.getElementById('modalTitle').textContent = ticket ? 'Buy — ' + ticket : 'Buy Ticket';
+      // reset form in case it was replaced with codes
+      document.getElementById('buyForm').innerHTML = `
+        <div class="form-row"><div style="flex:1"><label>Ad</label><input id="buyerName" required></div></div>
+        <div class="form-row"><div style="flex:1"><label>Email</label><input id="buyerEmail" type="email" required></div></div>
+        <div class="form-row"><div style="flex:1"><label>Bilet</label><input id="buyerTicket" readonly value="${ticket || ''}"></div></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+          <button type="button" class="btn secondary" onclick="closeModal()">Ləğv edin</button>
+          <button class="btn" type="submit">Alın</button>
+        </div>
+      `;
+    }
+    function closeModal(){ document.getElementById('modalBack').style.display='none'; }
+
+    // submit buy
+    async function submitBuy() {
+      const name = document.getElementById('buyerName').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const ticket = document.getElementById('buyerTicket').value;
+
+      if(!name || !email){ 
+        alert('Please fill name and email'); 
+        return; 
+      }
+
+      try {
+        // Call your backend to create NOWPayments invoice
+        const res = await fetch('https://golddloto-9.onrender.com/buy', { 
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, ticket })
+        });
+
+        const data = await res.json();
+
+        if(data.success && data.invoice_url){
+          // Redirect user to NOWPayments checkout page in AZN
+          window.location.href = data.invoice_url;
+        } else {
+          alert('Something went wrong. Try again.');
+        }
+      } catch(err){
+        console.error(err);
+        alert('Error connecting to server');
+      }
+    }
+
+    function openHow(){ document.getElementById('how').scrollIntoView({behavior:'smooth'}); }
+    function openContact(){ document.getElementById('contact').scrollIntoView({behavior:'smooth'}); }
+
+    function sendContact(){
+      const n = document.getElementById('name').value.trim();
+      const e = document.getElementById('email').value.trim();
+      const m = document.getElementById('message').value.trim();
+      if(!n||!e||!m){ alert('Please complete the form.'); return; }
+      const subject = encodeURIComponent('GOLD LOTO - Contact from '+n);
+      const body = encodeURIComponent(m+'\n\nReply to: '+n+' <'+e+'>');
+      window.location.href = 'mailto:goldloto@gmail.com?subject='+subject+'&body='+body;
+    }
+  </script>
+</body>
+</html>

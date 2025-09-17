@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GOLD LOTO — Tickets & Draws</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#090707;
+      --gold1:#b8860b;
+      --gold2:#ffd166;
+      --muted:#cfcfcf;
+      --card:#0f0e0e;
+      --accent:linear-gradient(135deg,var(--gold1),#ffd700);
+      font-family: 'Montserrat',system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at top left,#0b0b0b 0%, #060606 40%),var(--bg);color:#eee;line-height:1.45}
+    a{color:var(--gold2);text-decoration:none}
+    header{padding:28px 36px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1b1200;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    .brand h1{margin:0;font-size:20px;letter-spacing:1px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-weight:500;color:var(--muted)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;padding:36px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,215,0,0.04),transparent);border:1px solid rgba(217,177,23,0.08);padding:36px;border-radius:18px}
+    .hero h2{font-size:36px;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--gold1);color:#2b1a00;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;border:0;box-shadow:0 8px 30px rgba(184,134,11,0.12)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,215,0,0.12);color:var(--muted)}
+
+    .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .ticket{background:var(--card);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .ticket .title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .ticket h3{margin:0}
+    .price{font-size:20px;font-weight:800;color:var(--gold2)}
+    .ticket p{color:var(--muted);font-size:14px}
+    .ticket .buy{margin-top:12px}
+
+    .section{padding:36px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.01));border-top:1px solid rgba(255,255,255,0.02)}
+    .columns{display:grid;grid-template-columns:1fr 380px;gap:22px}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+
+    footer{padding:28px 36px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+
+    /* modal */
+    .modal-back{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60}
+    .modal{background:#0b0b0b;padding:22px;border-radius:14px;width:460px;max-width:94%;border:1px solid rgba(255,215,0,0.06)}
+    .form-row{display:flex;gap:10px;margin-bottom:10px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eee}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+
+    /* responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+      .columns{grid-template-columns:1fr}
+      .tickets{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      header{padding:18px}
+      .hero{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">GL</div>
+      <div>
+        <h1>GOLD LOTO</h1>
+        <div style="font-size:12px;color:var(--muted)">Official draws • Fair • Transparent</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#tickets">Tickets</a>
+      <a href="#how">How it works</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <button class="btn" onclick="openBuy(null)">Buy Ticket</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Win big with GOLD LOTO 🎟️</h2>
+        <p>Secure, fair lottery draws with three ticket tiers. Play responsibly — tickets sold online and at authorized sellers. No login or payments are included in this demo; purchase flow connects you to contact/checkout.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.getElementById('tickets').scrollIntoView({behavior:'smooth'})">View Tickets</button>
+          <button class="btn secondary" onclick="openHow()">How it works</button>
+        </div>
+
+        <div class="tickets" style="margin-top:18px">
+          <div class="ticket">
+            <div class="title"><h3>Bronze Ticket</h3><div class="price">₼2</div></div>
+            <p>Entry for a standard prize pool. Best for frequent players.</p>
+            <div class="buy"><button class="btn" onclick="openBuy('Bronze - ₼2')">Buy Bronze</button></div>
+          </div>
+
+          <div class="ticket">
+            <div class="title"><h3>Silver Ticket</h3><div class="price">₼5</div></div>
+            <p>Higher prize pool and bonus chances. Popular choice.</p>
+            <div class="buy"><button class="btn" onclick="openBuy('Silver - ₼5')">Buy Silver</button></div>
+          </div>
+
+          <div class="ticket">
+            <div class="title"><h3>Gold Ticket</h3><div class="price">₼20</div></div>
+            <p>Premium ticket with biggest jackpot & VIP draws.</p>
+            <div class="buy"><button class="btn" onclick="openBuy('Gold - ₼20')">Buy Gold</button></div>
+          </div>
+        </div>
+      </div>
+
+      <aside style="padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,215,0,0.02), transparent);border:1px solid rgba(255,215,0,0.04)">
+        <h3 style="margin-top:0">Next draw</h3>
+        <div style="font-size:20px;font-weight:700;color:var(--gold2)" id="countdown">— Days —:--:--</div>
+        <p style="color:var(--muted)">Draw date: <strong id="drawDate">September 30, 2025</strong></p>
+
+        <div style="margin-top:14px">
+          <div style="font-size:13px;color:var(--muted)">Last winner</div>
+          <div style="font-weight:700;margin-top:6px">A. Məmmədov — ₼5,000</div>
+        </div>
+
+        <div style="margin-top:18px">
+          <button class="btn" onclick="openContact()">Contact Organizer</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="how" class="section">
+      <div class="columns">
+        <div>
+          <h3>How GOLD LOTO works</h3>
+          <ol style="color:var(--muted)">
+            <li>Choose a ticket type (Bronze / Silver / Gold).</li>
+            <li>Fill purchase request — we will contact you with payment instructions.</li>
+            <li>Tickets are recorded; draws are conducted publicly on the scheduled date.</li>
+            <li>Winners are announced on the site and contacted directly.</li>
+          </ol>
+
+          <h4 style="margin-top:18px">Rules & Fairness</h4>
+          <p style="color:var(--muted)">Draws are conducted via certified random number processes. For a production site, add draw audit logs and payment integrations.</p>
+        </div>
+
+        <aside>
+          <h4>Quick facts</h4>
+          <ul style="color:var(--muted)">
+            <li>Established: 2025</li>
+            <li>Licensed: Placeholder (Add license number)</li>
+            <li>Support: support@goldloto.example</li>
+          </ul>
+
+          <div style="margin-top:12px">
+            <h4>Location</h4>
+            <div style="font-size:13px;color:var(--muted)">Baku, Azerbaijan (office)</div>
+            <div style="margin-top:10px;border-radius:8px;overflow:hidden}">
+              <!-- Replace with your real iframe/map -->
+              <iframe src="https://www.google.com/maps?q=Baku%20Azerbaijan&output=embed" style="width:100%;height:180px;border:0;border-radius:8px;margin-top:8px"></iframe>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h3>Gallery</h3>
+      <div class="gallery" style="margin-top:12px">
+        <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=800&q=60" alt="lottery tickets">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=60" alt="gold coins">
+        <img src="https://images.unsplash.com/photo-1542345812-d98b5cd6cf98?auto=format&fit=crop&w=800&q=60" alt="celebration">
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="columns">
+        <div>
+          <h3>Contact</h3>
+          <p style="color:var(--muted)">Questions about draws, ticket availability, or corporate deals — send us a message.</p>
+
+          <form id="contactForm" onsubmit="event.preventDefault(); sendContact();">
+            <label for="name">Name</label>
+            <input id="name" placeholder="Your full name" required>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="How can we help?" required></textarea>
+            <div style="margin-top:10px"><button class="btn" type="submit">Send Message</button></div>
+          </form>
+        </div>
+
+        <aside style="padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,215,0,0.02), transparent);border:1px solid rgba(255,215,0,0.04)">
+          <h4>Support</h4>
+          <div style="color:var(--muted)">Email: <a href="mailto:support@goldloto.example">support@goldloto.example</a></div>
+          <div style="margin-top:10px;color:var(--muted)">Phone: +994 12 000 0000</div>
+          <div style="margin-top:14px">
+            <strong>Office</strong>
+            <div style="font-size:13px;color:var(--muted)">Nizami St., Baku</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> GOLD LOTO</div>
+    <div style="color:var(--muted)">Designed for demo use • No payment integration included</div>
+  </footer>
+
+  <!-- Modal: Buy -->
+  <div class="modal-back" id="modalBack">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Buy Ticket</h3>
+      <form id="buyForm" onsubmit="event.preventDefault(); submitBuy();">
+        <div class="form-row"><div style="flex:1"><label>Name</label><input id="buyerName" required></div></div>
+        <div class="form-row"><div style="flex:1"><label>Email</label><input id="buyerEmail" type="email" required></div></div>
+        <div class="form-row"><div style="flex:1"><label>Ticket</label><input id="buyerTicket" readonly></div></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+          <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn" type="submit">Request Purchase</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // countdown
+    const drawDate = new Date(document.getElementById('drawDate').textContent + 'T20:00:00');
+    function updateCountdown(){
+      const now = new Date();
+      let diff = drawDate - now;
+      if(diff <= 0){ document.getElementById('countdown').textContent = 'Draw completed'; return; }
+      const d = Math.floor(diff / (1000*60*60*24));
+      diff -= d*24*60*60*1000;
+      const h = String(Math.floor(diff / (1000*60*60))).padStart(2,'0');
+      diff -= h*60*60*1000;
+      const m = String(Math.floor(diff / (1000*60))).padStart(2,'0');
+      diff -= m*60*1000;
+      const s = String(Math.floor(diff/1000)).padStart(2,'0');
+      document.getElementById('countdown').textContent = d + ' days ' + h + ':' + m + ':' + s;
+    }
+    setInterval(updateCountdown,1000); updateCountdown();
+
+    // modal
+    function openBuy(ticket){
+      document.getElementById('modalBack').style.display='flex';
+      document.getElementById('buyerTicket').value = ticket || 'Select a ticket';
+      document.getElementById('modalTitle').textContent = ticket ? 'Buy — ' + ticket : 'Buy Ticket';
+    }
+    function closeModal(){ document.getElementById('modalBack').style.display='none'; }
+
+    function submitBuy(){
+      const name = document.getElementById('buyerName').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const ticket = document.getElementById('buyerTicket').value;
+      if(!name || !email){ alert('Please fill name and email'); return; }
+      // In production: submit to backend. For demo we'll open mailto with prefilled content
+      const subject = encodeURIComponent('GOLD LOTO - Ticket purchase request');
+      const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nTicket: '+ticket+'\n\nPlease contact me with payment details.');
+      window.location.href = 'mailto:support@goldloto.example?subject='+subject+'&body='+body;
+      closeModal();
+    }
+
+    function openHow(){ document.getElementById('how').scrollIntoView({behavior:'smooth'}); }
+    function openContact(){ document.getElementById('contact').scrollIntoView({behavior:'smooth'}); }
+
+    function sendContact(){
+      const n = document.getElementById('name').value.trim();
+      const e = document.getElementById('email').value.trim();
+      const m = document.getElementById('message').value.trim();
+      if(!n||!e||!m){ alert('Please complete the form.'); return; }
+      // Demo: use mailto
+      const subject = encodeURIComponent('GOLD LOTO - Contact from '+n);
+      const body = encodeURIComponent(m+'\n\nReply to: '+n+' <'+e+'>');
+      window.location.href = 'mailto:support@goldloto.example?subject='+subject+'&body='+body;
+    }
+  </script>
+</body>
+</html>
