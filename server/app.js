@@ -16,13 +16,26 @@ const PAYPAL_CURRENCY = process.env.PAYPAL_CURRENCY || 'USD';
 
 app.use(helmet());
 app.use(express.json());
+
+// CORS with env-based allow list; set ALLOWED_ORIGINS=* to allow all
+const ENV_ALLOWED = (process.env.ALLOWED_ORIGINS || '').split(',').map(s=>s.trim()).filter(Boolean);
 app.use(cors({
   origin: (origin, cb) => {
     if (!origin) return cb(null, true);
-    const allow = [FRONTEND_URL, `http://localhost:${PORT}`, 'http://localhost:3000', 'http://127.0.0.1:5500'];
-    cb(null, allow.includes(origin));
+    if (ENV_ALLOWED.includes('*')) return cb(null, true);
+    const allow = new Set([
+      FRONTEND_URL,
+      `http://localhost:${PORT}`,
+      `https://localhost:${PORT}`,
+      'http://localhost:3000',
+      'http://127.0.0.1:5500',
+      'http://localhost:5500',
+      ...ENV_ALLOWED
+    ]);
+    return cb(null, allow.has(origin));
   }
 }));
+
 app.set('trust proxy', 1);
 app.use(rateLimit({ windowMs: 15*60*1000, max: 300 }));
 
